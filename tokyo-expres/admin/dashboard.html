@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo Express - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Tokyo Express">
+            </div>
+            <nav>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="packages.html">Packages</a>
+                <a href="users.html">Users</a>
+                <a href="content.html">Content</a>
+                <a href="routes.html">Routes</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" id="logout">Logout</a>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <header>
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="admin-name">Admin</span>
+                </div>
+            </header>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Packages</h3>
+                    <p class="stat-number" id="total-packages">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>In Transit</h3>
+                    <p class="stat-number" id="in-transit">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Delivered Today</h3>
+                    <p class="stat-number" id="delivered">0</p>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <h2>Recent Packages</h2>
+                <table id="recent-packages">
+                    <thead>
+                        <tr>
+                            <th>Tracking #</th>
+                            <th>Sender</th>
+                            <th>Destination</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

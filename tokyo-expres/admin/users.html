@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Tokyo Express CMS</title>
+    <link rel="stylesheet" href="css/admin.css">
+	<!-- Replace database.js with api-client.js -->
+	<script src="js/api-client.js"></script>
+	<script src="js/auth.js"></script>
+	<!-- Remove: <script src="js/database.js"></script> -->
+    <style>
+        .user-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .user-table-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .user-table th {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .user-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .user-info-cell {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e94560, #533483);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .user-details h4 {
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-details span {
+            font-size: 0.85rem;
+            color: #a0a0a0;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .role-admin {
+            background: rgba(233, 69, 96, 0.2);
+            color: #e94560;
+        }
+
+        .role-user {
+            background: rgba(30, 144, 255, 0.2);
+            color: #1e90ff;
+        }
+
+        .role-guest {
+            background: rgba(255, 255, 255, 0.1);
+            color: #a0a0a0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-active::before {
+            background: #2ed573;
+        }
+
+        .status-inactive::before {
+            background: #ff4757;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .page-info {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .page-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #a0a0a0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: #e94560;
+            border-color: #e94560;
+            color: #fff;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-btn.active {
+            background: #e94560;
+            border-color: #e94560;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🚅</span>
+                    <span class="logo-text">Tokyo Express</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">Main</span>
+                    <a href="dashboard.html" class="nav-item">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                    <a href="packages.html" class="nav-item">
+                        <span class="nav-icon">📦</span>
+                        <span class="nav-text">Packages</span>
+                    </a>
+                    <a href="users.html" class="nav-item active">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Users</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-label">Content</span>
+                    <a href="content.html" class="nav-item">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">Content</span>
+                    </a>
+                    <a href="routes.html" class="nav-item">
+                        <span class="nav-icon">🗺️</span>
+                        <span class="nav-text">Routes</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-label">System</span>
+                    <a href="settings.html" class="nav-item">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="Auth.logout()">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="page-title">User Management</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openUserModal()">
+                        <span>+</span> Add User
+                    </button>
+                </div>
+            </header>
+
+            <div class="user-toolbar">
+                <div class="search-box">
+                    <input type="text" class="form-input" placeholder="Search users..." id="searchUsers" style="width: 300px;">
+                </div>
+                <div class="filter-group">
+                    <select class="form-input" id="roleFilter">
+                        <option value="">All Roles</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                        <option value="guest">Guest</option>
+                    </select>
+                    <select class="form-input" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="user-table-container">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <div class="page-info">Showing <span id="startRange">1</span> - <span id="endRange">10</span> of <span id="totalUsers">0</span> users</div>
+                    <div class="page-controls" id="paginationControls">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New User</h3>
+                <button class="modal-close" onclick="closeUserModal()">&times;</button>
+            </div>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" id="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select class="form-input" id="role">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                            <option value="guest">Guest</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-input" id="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="passwordGroup">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="password" placeholder="Leave blank to keep unchanged">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeUserModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        if (!Auth.isAuthenticated()) {
+            window.location.href = 'index.html';
+        }
+
+        let currentPage = 1;
+        const perPage = 10;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUsers();
+            
+            document.getElementById('searchUsers').addEventListener('input', debounce(() => {
+                currentPage = 1;
+                loadUsers();
+            }, 300));
+
+            document.getElementById('roleFilter').addEventListener('change', () => {
+                currentPage = 1;
+                loadUsers();
+            });
+
+            document.getElementById('statusFilter').addEventListener('change', () => {
+                currentPage = 1;
+                loadUsers();
+            });
+
+            document.getElementById('userForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveUser();
+            });
+        });
+
+        function loadUsers() {
+            let users = Database.get('users') || [];
+            
+            // Apply filters
+            const search = document.getElementById('searchUsers').value.toLowerCase();
+            const roleFilter = document.getElementById('roleFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            if (search) {
+                users = users.filter(u => 
+                    u.firstName?.toLowerCase().includes(search) ||
+                    u.lastName?.toLowerCase().includes(search) ||
+                    u.email.toLowerCase().includes(search)
+                );
+            }
+
+            if (roleFilter) {
+                users = users.filter(u => u.role === roleFilter);
+            }
+
+            if (statusFilter) {
+                users = users.filter(u => u.status === statusFilter);
+            }
+
+            // Pagination
+            const total = users.length;
+            const start = (currentPage - 1) * perPage;
+            const end = Math.min(start + perPage, total);
+            const paginatedUsers = users.slice(start, end);
+
+            // Update info
+            document.getElementById('startRange').textContent = total ? start + 1 : 0;
+            document.getElementById('endRange').textContent = end;
+            document.getElementById('totalUsers').textContent = total;
+
+            // Render table
+            const tbody = document.getElementById('usersTableBody');
+            if (paginatedUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No users found</td></tr>';
+            } else {
+                tbody.innerHTML = paginatedUsers.map(user => `
+                    <tr>
+                        <td>
+                            <div class="user-info-cell">
+                                <div class="user-avatar">${(user.firstName || user.email).charAt(0).toUpperCase()}</div>
+                                <div class="user-details">
+                                    <h4>${user.firstName || ''} ${user.lastName || ''}</h4>
+                                    <span>${user.email}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="role-badge role-${user.role}">${user.role}</span></td>
+                        <td><span class="status-badge status-${user.status}">${user.status}</span></td>
+                        <td>${user.lastLogin ? formatDate(user.lastLogin) : 'Never'}</td>
+                        <td>${formatDate(user.createdAt)}</td>
+                        <td>
+                            <div class="user-actions">
+                                <button class="btn-icon" onclick="editUser('${user.id}')" title="Edit">✏️</button>
+                                <button class="btn-icon" onclick="deleteUser('${user.id}')" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Render pagination
+            renderPagination(total);
+        }
+
+        function renderPagination(total) {
+            const totalPages = Math.ceil(total / perPage);
+            const controls = document.getElementById('paginationControls');
+            
+            let html = `
+                <button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>Previous</button>
+            `;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span style="color: #666;">...</span>`;
+                }
+            }
+            
+            html += `
+                <button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next</button>
+            `;
+            
+            controls.innerHTML = html;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            loadUsers();
+        }
+
+        function openUserModal(id = null) {
+            document.getElementById('userModal').classList.add('active');
+            document.getElementById('modalTitle').textContent = id ? 'Edit User' : 'Add New User';
+            document.getElementById('passwordGroup').style.display = id ? 'block' : 'block';
+            
+            if (id) {
+                const user = Database.getById('users', id);
+                if (user) {
+                    document.getElementById('userId').value = user.id;
+                    document.getElementById('firstName').value = user.firstName || '';
+                    document.getElementById('lastName').value = user.lastName || '';
+                    document.getElementById('email').value = user.email;
+                    document.getElementById('role').value = user.role;
+                    document.getElementById('status').value = user.status;
+                    document.getElementById('password').placeholder = 'Leave blank to keep unchanged';
+                }
+            } else {
+                document.getElementById('userForm').reset();
+                document.getElementById('userId').value = '';
+                document.getElementById('password').placeholder = 'Enter password';
+            }
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('active');
+        }
+
+        function saveUser() {
+            const id = document.getElementById('userId').value;
+            const data = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                role: document.getElementById('role').value,
+                status: document.getElementById('status').value,
+                updatedAt: new Date().toISOString()
+            };
+
+            const password = document.getElementById('password').value;
+            if (password) {
+                data.password = Auth.hashPassword(password);
+            }
+
+            if (id) {
+                Database.update('users', id, data);
+                showNotification('User updated successfully');
+            } else {
+                if (!password) {
+                    alert('Password is required for new users');
+                    return;
+                }
+                data.id = Date.now().toString();
+                data.createdAt = new Date().toISOString();
+                Database.add('users', data);
+                showNotification('User created successfully');
+            }
+
+            closeUserModal();
+            loadUsers();
+        }
+
+        function editUser(id) {
+            openUserModal(id);
+        }
+
+        function deleteUser(id) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                Database.delete('users', id);
+                showNotification('User deleted successfully');
+                loadUsers();
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #2ed573;
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

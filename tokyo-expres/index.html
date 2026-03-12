@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo Express - Global Logistics & Package Tracking</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🚚</span>
+                <span class="logo-text">Tokyo Express</span>
+            </a>
+            <button class="mobile-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#track" class="nav-link">Track Package</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#support" class="nav-link">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="gradient-overlay"></div>
+            <div class="pattern-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="highlight">Global Logistics</span>
+                    <br>Delivered with Precision
+                </h1>
+                <p class="hero-subtitle">
+                    Track your packages in real-time across 190+ countries. 
+                    Fast, reliable, and transparent shipping solutions for businesses and individuals.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="stat-packages">0</span>
+                        <span class="stat-label">Packages Delivered</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="stat-countries">190+</span>
+                        <span class="stat-label">Countries Served</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="stat-hours">24/7</span>
+                        <span class="stat-label">Customer Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section id="track" class="tracking-section">
+        <div class="container">
+            <div class="tracking-card">
+                <h2 class="section-title">Track Your Package</h2>
+                <div class="tracking-form">
+                    <div class="input-group">
+                        <input type="text" id="tracking-input" placeholder="Enter tracking number (e.g., TXP-2024-001)" maxlength="20">
+                        <button class="btn btn-primary" onclick="trackPackage()">
+                            <span>Track Now</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="tracking-hints">
+                        <span>Try: TXP-2024-001 or TXP-2024-002</span>
+                    </div>
+                </div>
+                <div id="tracking-result" class="tracking-result hidden">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title center">Our Services</h2>
+            <div class="services-grid" id="services-grid">
+                <!-- Dynamic content from CMS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Express Delivery</h3>
+                    <p>Same-day and next-day delivery options for time-sensitive shipments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Network</h3>
+                    <p>Connected to major hubs worldwide for seamless international shipping</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Handling</h3>
+                    <p>Advanced security protocols and insurance options for valuable cargo</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>GPS-enabled tracking with instant notifications at every milestone</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title">About Tokyo Express</h2>
+                    <p id="about-text">
+                        Founded in 2010, Tokyo Express has grown from a local courier service to a global logistics leader. 
+                        We combine cutting-edge technology with traditional Japanese attention to detail to deliver 
+                        unparalleled shipping experiences.
+                    </p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="number">14+</span>
+                            <span class="label">Years Experience</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="number">50M+</span>
+                            <span class="label">Happy Customers</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="number">99.2%</span>
+                            <span class="label">On-time Delivery</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <span>Global Logistics Network</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title center">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <span class="icon">📍</span>
+                        <div>
+                            <h4>Headquarters</h4>
+                            <p id="contact-address">1-1-2 Otemachi, Chiyoda-ku, Tokyo 100-0004, Japan</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📞</span>
+                        <div>
+                            <h4>Phone</h4>
+                            <p id="contact-phone">+81 3-1234-5678</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">✉️</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p id="contact-email">support@tokyoexpress.com</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="contact-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contact-email-input" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-icon">🚚</span>
+                    <span class="logo-text">Tokyo Express</span>
+                    <p>Delivering excellence across the globe since 2010.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#track">Track Package</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Claims</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates and exclusive offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button class="btn btn-secondary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tokyo Express. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

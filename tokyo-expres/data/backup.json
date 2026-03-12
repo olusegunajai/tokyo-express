@@ -1,0 +1,108 @@
+{
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "version": "1.0.0",
+  "data": {
+    "users": [
+      {
+        "id": "1",
+        "email": "admin@tokyoexpress.jp",
+        "password": "hash_3a7f8e2b",
+        "firstName": "Admin",
+        "lastName": "User",
+        "role": "admin",
+        "status": "active",
+        "createdAt": "2024-01-01T00:00:00.000Z",
+        "lastLogin": "2024-01-15T09:00:00.000Z"
+      }
+    ],
+    "packages": [
+      {
+        "id": "pkg_1",
+        "trackingNumber": "TXABC123456",
+        "sender": "Tokyo Station Post Office",
+        "recipient": "Shinjuku Distribution Center",
+        "originStation": "Tokyo Station",
+        "destStation": "Shinjuku Station",
+        "status": "transit",
+        "description": "Express delivery package",
+        "createdAt": "2024-01-14T08:00:00.000Z",
+        "updatedAt": "2024-01-15T06:30:00.000Z"
+      },
+      {
+        "id": "pkg_2",
+        "trackingNumber": "TXDEF789012",
+        "sender": "Shibuya Hub",
+        "recipient": "Akihabara Tech Store",
+        "originStation": "Shibuya Station",
+        "destStation": "Akihabara Station",
+        "status": "delivered",
+        "description": "Electronics shipment",
+        "createdAt": "2024-01-13T10:00:00.000Z",
+        "updatedAt": "2024-01-14T14:20:00.000Z"
+      }
+    ],
+    "routes": [
+      {
+        "id": "route_1",
+        "name": "Yamanote Line",
+        "color": "#2ed573",
+        "distance": "34.5 km",
+        "stations": 29,
+        "status": "active",
+        "waypoints": [
+          [35.6812, 139.7671],
+          [35.7335, 139.7394],
+          [35.6917, 139.6966],
+          [35.6554, 139.7026]
+        ],
+        "createdAt": "2024-01-01T00:00:00.000Z"
+      },
+      {
+        "id": "route_2",
+        "name": "Chuo-Sobu Line",
+        "color": "#e94560",
+        "distance": "60.2 km",
+        "stations": 39,
+        "status": "active",
+        "waypoints": [
+          [35.6954, 139.6982],
+          [35.6861, 139.7300],
+          [35.6869, 139.7732]
+        ],
+        "createdAt": "2024-01-01T00:00:00.000Z"
+      }
+    ],
+    "content": [
+      {
+        "id": "content_1",
+        "title": "Welcome to Tokyo Express",
+        "body": "<p>Your ultimate guide to navigating Tokyo's railway system.</p>",
+        "type": "page",
+        "status": "published",
+        "author": "admin@tokyoexpress.jp",
+        "createdAt": "2024-01-01T00:00:00.000Z",
+        "updatedAt": "2024-01-10T12:00:00.000Z"
+      },
+      {
+        "id": "content_2",
+        "title": "Shinjuku Station Guide",
+        "body": "<p>Complete guide to Japan's busiest station.</p>",
+        "type": "guide",
+        "status": "published",
+        "author": "admin@tokyoexpress.jp",
+        "createdAt": "2024-01-05T10:00:00.000Z",
+        "updatedAt": "2024-01-12T15:30:00.000Z"
+      }
+    ],
+    "settings": {
+      "siteName": "Tokyo Express",
+      "siteDescription": "Your premium guide to Tokyo's railway system. Real-time updates, route planning, and station information.",
+      "theme": "dark",
+      "language": "en",
+      "timezone": "Asia/Tokyo",
+      "dateFormat": "YYYY-MM-DD",
+      "itemsPerPage": 10
+    },
+    "backups": []
+  }
+}
